@@ -8,6 +8,7 @@ import QueueImplementation from "./pages/QueueImplementation";
 import ExplorePage from "./pages/ExplorePage";
 import BFSGrid from "./visualization/bfs/grid/bfsgrid";
 import DFSVisualizer from "./visualization/dfs/graph/dfsvisualizer";
+import BFSVisualizer from "./visualization/bfs/graph/bfsvistualizer";
 export default function App() {
   return (
     <BrowserRouter>
@@ -19,6 +20,7 @@ export default function App() {
         <Route path="/explore" element={<ExplorePage />} />
         <Route path="/grid" element={<BFSGrid/>}/>
         <Route path="/dfs" element={<DFSVisualizer />} />
+        <Route path="/bfsGraph" element = {<BFSVisualizer/>}/>
       </Routes>
     </BrowserRouter>
   );

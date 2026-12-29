@@ -2,8 +2,8 @@
 import React, { useState } from "react";
 import "./TreeImplementation.css";
 
-import BinaryTreeImplementation from "./tree/BinaryTreeImplementation";
-import BinarySearchTree from "./tree/BinarySearchTree";
+import BinaryTreeImplementation from "./BinaryTreeImplementation";
+import BinarySearchTree from "./BinarySearchTree";
 
 function TreeImplementation() {
   const [selectedType, setSelectedType] = useState("binary-tree");

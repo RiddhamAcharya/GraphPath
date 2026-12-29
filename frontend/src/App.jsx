@@ -9,7 +9,7 @@ import ExplorePage from "./pages/ExplorePage";
 import BFSGrid from "./visualization/bfs/grid/bfsgrid";
 import DFSVisualizer from "./visualization/dfs/graph/dfsvisualizer";
 import BFSVisualizer from "./visualization/bfs/graph/bfsvistualizer";
-import TreeImplementation from "./pages/TreeImplementation";
+import TreeImplementation from "./pages/tree/TreeImplementation";
 import BinaryTreeImplementation from "./pages/tree/BinaryTreeImplementation";
 import BinarySearchTree from "./pages/tree/BinarySearchTree";
 export default function App() {

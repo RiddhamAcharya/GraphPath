@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import "./TreeImplementation.css";
 
+import GeneralTreeImplementation from "./GeneralTreeImplementation";
 import BinaryTreeImplementation from "./BinaryTreeImplementation";
 import BinarySearchTree from "./BinarySearchTree";
 
@@ -27,11 +28,14 @@ function TreeImplementation() {
             value={selectedType}
             onChange={(e) => setSelectedType(e.target.value)}
           >
+            <option value="general-tree">General Tree</option>
             <option value="binary-tree">Binary Tree</option>
             <option value="binary-search-tree">Binary Search Tree</option>
           </select>
         </div>
       </header>
+
+      {selectedType === "general-tree" && <GeneralTreeImplementation />}
 
       {selectedType === "binary-tree" && <BinaryTreeImplementation />}
 

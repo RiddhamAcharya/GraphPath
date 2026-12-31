@@ -1,0 +1,304 @@
+.general-tree-page {
+  min-height: 100vh;
+  padding: 30px;
+  color: #1e293b;
+  background: #f5f7fb;
+}
+
+.general-tree-page h1 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.general-tree-description {
+  text-align: center;
+  color: #64748b;
+  margin-bottom: 28px;
+}
+
+.general-tree-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: 0 auto 20px;
+}
+
+.general-control-card,
+.general-visual-card,
+.general-traversal-card {
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.07);
+}
+
+.general-control-card h3 {
+  margin-top: 0;
+}
+
+.general-input-row,
+.general-button-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.general-input-row input,
+.general-input-row select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: white;
+  outline: none;
+}
+
+.general-input-row input:focus,
+.general-input-row select:focus {
+  border-color: #2563eb;
+}
+
+.general-tree-page button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 7px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.general-tree-page button:hover {
+  background: #1d4ed8;
+}
+
+.general-tree-page .general-delete-button {
+  background: #dc2626;
+}
+
+.general-tree-page .general-delete-button:hover {
+  background: #b91c1c;
+}
+
+.general-tree-page .general-clear-button {
+  background: #475569;
+}
+
+.general-tree-message {
+  text-align: center;
+  color: #2563eb;
+  font-weight: 600;
+  margin: 15px;
+}
+
+.general-visual-card {
+  max-width: 1100px;
+  margin: 0 auto 20px;
+}
+
+.general-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.general-section-heading h2 {
+  margin: 0;
+}
+
+.general-tree-canvas {
+  width: 100%;
+  overflow-x: auto;
+  padding: 35px 15px 25px;
+  text-align: center;
+}
+
+.general-tree-root,
+.general-tree-children {
+  display: flex;
+  justify-content: center;
+  list-style: none;
+  padding: 0;
+}
+
+.general-tree-root {
+  margin: 0;
+}
+
+.general-tree-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 18px;
+}
+
+/* Connector from parent down to the horizontal branch */
+.general-tree-children {
+  position: relative;
+  margin: 22px 0 0;
+  padding: 20px 0 0;
+}
+
+.general-tree-children::before {
+  content: "";
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  height: 22px;
+  border-left: 2px solid #94a3b8;
+}
+
+/* Horizontal and vertical child connectors */
+.general-tree-children > .general-tree-item::before,
+.general-tree-children > .general-tree-item::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 20px;
+  border-top: 2px solid #94a3b8;
+}
+
+.general-tree-children > .general-tree-item::before {
+  right: 50%;
+}
+
+.general-tree-children > .general-tree-item::after {
+  left: 50%;
+  border-left: 2px solid #94a3b8;
+}
+
+/* Remove the outer horizontal halves */
+.general-tree-children > .general-tree-item:first-child::before {
+  border-top: 0;
+}
+
+.general-tree-children > .general-tree-item:last-child::after {
+  border-top: 0;
+}
+
+/* Downward arrow centered above each actual child */
+.general-tree-children
+  > .general-tree-item:not(.general-empty-child)
+  > .general-tree-node::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid #64748b;
+}
+
+.general-tree-node {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #2563eb;
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  border: 3px solid #dbeafe;
+}
+
+.general-node-selected {
+  background: #16a34a;
+  border-color: #bbf7d0;
+}
+
+/* Keeps the left and right positions from collapsing */
+.general-empty-child {
+  width: 84px;
+  min-width: 84px;
+  height: 48px;
+}
+
+.general-empty-child::before,
+.general-empty-child::after {
+  pointer-events: none;
+}
+
+.general-tree-empty {
+  color: #64748b;
+  padding: 30px;
+}
+
+.general-node-count {
+  text-align: center;
+  color: #64748b;
+  margin-bottom: 0;
+}
+
+.general-traversal-card {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.general-traversal-card h2 {
+  margin-top: 0;
+}
+
+.general-traversal-card p {
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+  .general-tree-page {
+    padding: 15px;
+  }
+
+  .general-tree-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .general-input-row {
+    flex-wrap: wrap;
+  }
+
+  .general-tree-item {
+    padding: 0 10px;
+  }
+
+  .general-tree-node {
+    width: 42px;
+    height: 42px;
+  }
+}
+.general-tree-node {
+  cursor: pointer;
+  padding: 0;
+}
+
+.general-reset-button {
+  background: #16a34a !important;
+}
+
+.general-tree-stats,
+.general-terminology-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px 20px;
+  margin-top: 18px;
+  color: #475569;
+}
+
+.general-terminology-card {
+  max-width: 1100px;
+  margin: 0 auto 20px;
+  background: white;
+  padding: 22px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.07);
+}

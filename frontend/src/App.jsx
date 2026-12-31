@@ -10,6 +10,7 @@ import BFSGrid from "./visualization/bfs/grid/bfsgrid";
 import DFSVisualizer from "./visualization/dfs/graph/dfsvisualizer";
 import BFSVisualizer from "./visualization/bfs/graph/bfsvistualizer";
 import TreeImplementation from "./pages/tree/TreeImplementation";
+import GeneralTreeImplementation from "./pages/tree/GeneralTreeImplementation";
 import BinaryTreeImplementation from "./pages/tree/BinaryTreeImplementation";
 import BinarySearchTree from "./pages/tree/BinarySearchTree";
 export default function App() {
@@ -25,6 +26,7 @@ export default function App() {
         <Route path="/dfs" element={<DFSVisualizer />} />
         <Route path="/bfsGraph" element = {<BFSVisualizer/>}/>
         <Route path="/tree" element={<TreeImplementation />} />
+        <Route path="/general-tree" element={<GeneralTreeImplementation />} />
         <Route path="/binary-tree" element={<BinaryTreeImplementation />} />
         <Route path="/binary-search-tree" element={<BinarySearchTree />} />
       </Routes>

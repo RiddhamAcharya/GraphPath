@@ -7,6 +7,7 @@ import LinkedListImplementation from "./pages/LinkedListImplementation";
 import QueueImplementation from "./pages/QueueImplementation";
 import ExplorePage from "./pages/ExplorePage";
 import BFSGrid from "./visualization/bfs/grid/bfsgrid";
+import DFSGrid from "./visualization/dfs/grid/dfsgrid";
 import DFSVisualizer from "./visualization/dfs/graph/dfsvisualizer";
 import BFSVisualizer from "./visualization/bfs/graph/bfsvistualizer";
 import AStarGraph from "./visualization/astar/graph/AStarGraph";
@@ -25,6 +26,7 @@ export default function App() {
         <Route path="/explore" element={<ExplorePage />} />
         <Route path="/astarGraph" element={<AStarGraph />} />
         <Route path="/grid" element={<BFSGrid/>}/>
+        <Route path="/grid-dfs" element={<DFSGrid/>}/>
         <Route path="/dfs" element={<DFSVisualizer />} />
         <Route path="/bfsGraph" element = {<BFSVisualizer/>}/>
         <Route path="/tree" element={<TreeImplementation />} />

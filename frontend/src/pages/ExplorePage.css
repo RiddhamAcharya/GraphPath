@@ -1,36 +1,94 @@
 
-.explore-algorithm-selector {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin: 0 auto 30px;
+.explore-page {
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 35px;
+  background: #fcf8f3;
+  color: #403832;
+
+  /* Important: page content must stack vertically */
+  display: block;
 }
 
-.explore-algorithm-selector button {
-    padding: 11px 20px;
-    border: 1px solid #e6d9ca;
-    border-radius: 8px;
-    background: #fffdfa;
-    color: #74665e;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 160ms ease;
+.explore-header {
+  width: 100%;
+  max-width: 850px;
+  margin: 0 auto 35px;
+  text-align: center;
 }
 
-.explore-algorithm-selector button:hover {
-    background: #f3ece5;
+.explore-header h1 {
+  font-size: 32px;
+  margin-bottom: 10px;
 }
 
-.explore-algorithm-selector button.selected {
-    background: #725b82;
-    border-color: #725b82;
-    color: white;
+.explore-header > p {
+  color: #81776f;
+  line-height: 1.7;
+  margin-bottom: 22px;
 }
 
-@media (max-width: 500px) {
-    .explore-algorithm-selector {
-        flex-direction: column;
-    }
+.explore-selector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.explore-selector label {
+  font-weight: 600;
+  color: #51483f;
+}
+
+.explore-selector select {
+  min-width: 270px;
+  padding: 11px 16px;
+  border: 1px solid #d8cec2;
+  border-radius: 8px;
+  background: #fffdfa;
+  color: #403832;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.explore-selector select:focus {
+  outline: 2px solid #b9a7c3;
+  outline-offset: 2px;
+}
+
+.explore-description {
+  margin: 25px auto 0;
+  max-width: 750px;
+}
+
+.explore-description h2 {
+  font-size: 23px;
+  margin-bottom: 8px;
+}
+
+.explore-description p {
+  color: #81776f;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.explore-visualizer {
+  width: 100%;
+  display: block;
+}
+
+@media (max-width: 600px) {
+  .explore-page {
+    padding: 22px 14px;
+  }
+
+  .explore-selector {
+    flex-direction: column;
+  }
+
+  .explore-selector select {
+    width: 100%;
+  }
 }

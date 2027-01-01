@@ -10,12 +10,9 @@ import MinHeap from "../datastructure/minHeap.js";
     start: Starting vertex
     end: Destination vertex
     heuristic: Estimated remaining cost
-
-    Assumption: All edge costs are non-negative.
 */
 
 function AStar(graph, start, end, heuristic = () => 0) {
-
     const openSet = new MinHeap();
 
     const gScore = new Map();
@@ -25,26 +22,38 @@ function AStar(graph, start, end, heuristic = () => 0) {
     const traversal = [];
     const steps = [];
 
-    // Initialize starting vertex
     gScore.set(start, 0);
     previous[start] = null;
 
     openSet.insert(start, heuristic(start, end));
 
-    // Track whether destination is actually reached
     let found = false;
 
-    // Main A* loop
-    while (!openSet.isEmpty()) {
+    // Capture scores for visualization.
+    const getScores = () => {
+        const scores = {};
 
-        // Extract vertex with lowest f-score
+        for (const [node, g] of gScore) {
+            const h = heuristic(node, end);
+
+            scores[node] = {
+                g,
+                h,
+                f: g + h,
+            };
+        }
+
+        return scores;
+    };
+
+    while (!openSet.isEmpty()) {
         const entry = openSet.extractMin();
         const current = entry.value;
 
         const currentF =
             gScore.get(current) + heuristic(current, end);
 
-        // Ignore outdated entries
+        // Ignore outdated heap entries.
         if (entry.priority > currentF) {
             continue;
         }
@@ -54,9 +63,7 @@ function AStar(graph, start, end, heuristic = () => 0) {
 
         const neighbors = graph[current] ?? [];
 
-        // Destination reached
         if (current === end) {
-
             found = true;
 
             steps.push({
@@ -67,42 +74,30 @@ function AStar(graph, start, end, heuristic = () => 0) {
                     node: item.value,
                     priority: item.priority,
                 })),
+                scores: getScores(),
             });
 
             break;
         }
 
-        // Explore neighboring vertices
         for (const neighbor of neighbors) {
-
             const next = neighbor.node;
             const cost = neighbor.cost;
 
             const tentativeG =
                 gScore.get(current) + cost;
 
-            // Is this route cheaper?
-            if (
-                tentativeG <
-                (gScore.get(next) ?? Infinity)
-            ) {
-
-                // Update parent
+            if (tentativeG < (gScore.get(next) ?? Infinity)) {
                 previous[next] = current;
-
-                // Update actual cost
                 gScore.set(next, tentativeG);
 
-                // Calculate f-score
                 const fScore =
                     tentativeG + heuristic(next, end);
 
-                // Add updated vertex to MinHeap
                 openSet.insert(next, fScore);
             }
         }
 
-        // Record algorithm progress
         steps.push({
             current,
             neighbors: neighbors.map(n => n.node),
@@ -111,18 +106,17 @@ function AStar(graph, start, end, heuristic = () => 0) {
                 node: item.value,
                 priority: item.priority,
             })),
+            scores: getScores(),
         });
     }
 
-    // Reconstruct path
+    // Reconstruct final path.
     const path = [];
 
     if (found) {
-
         let current = end;
 
         while (current !== null) {
-
             path.unshift(current);
             current = previous[current];
         }
